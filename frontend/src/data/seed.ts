@@ -1,4 +1,5 @@
 import type { EntryRow } from './types'
+import { emergencyContactRows, dutyShiftRows } from './emergency'
 
 // 防汛装备检查真实业务示例数据。
 export const SEED_ROWS: Record<string, EntryRow[]> = {
@@ -139,17 +140,7 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
      "参与人员": "技术人员15人,值班员10人", "演练内容": "排涝泵站断电应急启动",
      "演练评估": "优", "改进措施": "发电机到泵站电缆需加固", "记录员": "陈水根"},
   ],
-  "contact": [
-    {"id": 1, "status": "已确认", "pending": false, "abnormal": false,
-     "姓名": "刘建国", "单位": "市防汛物资储备中心", "职务": "主任",
-     "联系电话": "13800138001", "负责区域": "全市", "是否值班": "否", "备注": "总负责人"},
-    {"id": 2, "status": "已确认", "pending": false, "abnormal": false,
-     "姓名": "何涛", "单位": "市应急管理局防汛科", "职务": "科长",
-     "联系电话": "13800138011", "负责区域": "城区片", "是否值班": "是", "备注": "8月值班"},
-    {"id": 3, "status": "待确认", "pending": true, "abnormal": false,
-     "姓名": "吴敏", "单位": "市气象局", "职务": "预报员",
-     "联系电话": "13800138021", "负责区域": "全市", "是否值班": "是", "备注": "预警联络人"},
-  ],
+  "contact": emergencyContactRows(),
   "vehicle": [
     {"id": 1, "status": "已确认", "pending": false, "abnormal": false,
      "车牌号": "防A-001", "车辆类型": "物资运输卡车", "载重": "10吨",
@@ -169,14 +160,7 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
      "装备名称": "担架", "规格": "折叠式铝合金", "现有数量": 5, "有效期": "/",
      "存放仓库": "WH-001", "上次检查": "2026-05-10", "检查员": "周护士"},
   ],
-  "duty": [
-    {"id": 1, "status": "已确认", "pending": false, "abnormal": false,
-     "值班日期": "2026-08-21", "班次": "白班8:00-20:00", "值班人员": "何涛,陈水根,赵明",
-     "负责区域": "城区片", "交接事项": "水位正常，装备检查无异常", "上级联络": "刘建国", "备注": ""},
-    {"id": 2, "status": "草稿", "pending": true, "abnormal": false,
-     "值班日期": "2026-08-22", "班次": "夜班20:00-8:00", "值班人员": "周小军,马超,周凯",
-     "负责区域": "城区片", "交接事项": "", "上级联络": "刘建国", "备注": "待确认"},
-  ],
+  "duty": dutyShiftRows(),
   "draft": [
     {"id": 1, "status": "待确认", "pending": true, "abnormal": false,
      "点位编号": "PT-XC-05", "创建时间": "2026-08-20 15:30", "数据内容": "现场巡检数据：新城区泵站装备检查结果",

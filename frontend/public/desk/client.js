@@ -1,7 +1,9 @@
 export const $ = (id) => document.getElementById(id);
 export function notify(message, error = false) {
-  $("status").textContent = message;
-  $("status").classList.toggle("error", error);
+  const status = $("status");
+  if (!status) return;
+  status.textContent = message;
+  status.classList.toggle("error", error);
 }
 export async function api(path, data) {
   const response = await fetch(

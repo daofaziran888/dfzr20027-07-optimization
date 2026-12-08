@@ -151,3 +151,153 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* 应急通讯与值班回执 */
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.filter-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  margin-bottom: 12px;
+}
+.card-list article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #fff;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-head strong {
+  font-size: 17px;
+}
+.card-head .chip {
+  font-weight: 400;
+}
+.rank {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #e7efea;
+  color: #2c4a3f;
+}
+.rank.first {
+  background: #175849;
+  color: #fff;
+}
+.contact-where {
+  margin: 4px 0 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.phone-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.phone {
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.phone[aria-disabled="true"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.chip {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #edf2ef;
+  color: #2c4a3f;
+  border: 1px solid #d7e3dc;
+}
+.chip.good {
+  background: #dcefe2;
+  border-color: #a8cfb6;
+  color: #155c3a;
+}
+.chip.warn {
+  background: #faf0d9;
+  border-color: #e6c77f;
+  color: #7a5300;
+}
+.receipt-card {
+  border-left: 4px solid var(--accent);
+}
+.receipt-card dl.facts {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  gap: 4px 10px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.receipt-card dl.facts dt {
+  color: var(--muted);
+}
+.receipt-card dl.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.original-note {
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  background: #f4f7f2;
+  border-left: 3px solid #7a9c8c;
+  font-size: 14px;
+}
+.callback-block {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.receipt-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.receipt-actions button {
+  flex-grow: 1;
+  min-width: 140px;
+}
+button.small {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.done-line {
+  color: #155c3a;
+  font-weight: 600;
+}
+.result-line {
+  color: #155c3a;
+  font-weight: 600;
+}
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 10px 0;
+}
+h2.inline {
+  margin: 0;
+}

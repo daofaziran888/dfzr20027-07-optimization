@@ -25,8 +25,10 @@ export function filterRows(rows: EntryRow[], filters: Record<string, string>): E
 }
 
 export function listEntries(key: string, filters: Record<string, string> = {}): PageResult {
+  const domain = domainFor(key) as { sortRows?: (rows: EntryRow[]) => EntryRow[] }
   const matched = filterRows(listRows(key), filters)
-  return { items: matched, total: matched.length, page: 1, size: matched.length }
+  const items = domain.sortRows ? domain.sortRows(matched) : matched
+  return { items, total: items.length, page: 1, size: items.length }
 }
 
 export function createEntry(key: string, values: Record<string, string>): ActionResult {

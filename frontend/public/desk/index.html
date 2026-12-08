@@ -1,8 +1,37 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#166554"><title>防汛装备检查记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/warehouse">业务模块</a><h1>防汛装备检查记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
+<meta name="theme-color" content="#166554"><title>防汛值班 · 应急通讯与回执</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
+</head><body><main><header><a href="/warehouse">业务模块</a><h1>防汛值班 · 应急通讯与回执</h1><p>弱网或掉线也能查询本河段可接听的副联系人，并办理 413 / 414 值班回执。数据保存在这台设备上。</p></header>
+<output id="status" aria-live="polite"></output><p id="connectivity" class="hint">正在确认网络状态…</p>
+
+<section id="contact-panel">
+  <h2>应急通讯查询</h2>
+  <p class="hint">只显示所选河段的联系人；同名联系人按单位和河段区分，已接班且可以回拨的号码排在最前。</p>
+  <form id="contact-form" class="filter-row">
+    <label>河段<select id="river" data-testid="river"></select></label>
+    <label>单位<input id="unit" autocomplete="off" placeholder="例如：巡查队" /></label>
+    <label>姓名/电话<input id="contact-search" autocomplete="off" inputmode="search" placeholder="输入姓名或号码" /></label>
+  </form>
+  <div id="contact-summary" class="hint"></div>
+  <div id="contacts" class="card-list"></div>
+  <p id="contact-empty" class="empty" hidden>本河段没有匹配的联系人，可换个关键字。</p>
+</section>
+
+<section id="receipt-panel">
+  <h2>值班回执</h2>
+  <p class="hint">从值班安排拿到的值班拨号凭据可以打开对应通知，先核对当前回拨是否还能发起、实际要核对的内容，再办理。</p>
+  <form id="credential-form" class="filter-row">
+    <label>值班拨号凭据<input id="credential" autocomplete="off" spellcheck="false" placeholder="例如：DUTY-BJ-20260822-N-7C31" /></label>
+    <p><button id="open-413" data-testid="open-413" type="submit">打开 413</button></p>
+  </form>
+  <p id="credential-hint" class="hint"></p>
+  <div id="receipt-detail"></div>
+  <div class="controls"><h2 class="inline">待办通报</h2><button id="refresh-queue" data-testid="refresh-queue" class="secondary" type="button">刷新队列</button></div>
+  <div id="queue" class="card-list"></div>
+  <p id="queue-empty" class="empty" hidden>当前没有待办通报。</p>
+</section>
+
+<section>
   <h2>现场观察</h2>
   <form id="form">
     <label
@@ -24,7 +53,7 @@
 </section>
 <section>
   <div class="controls">
-    <h2>本机日志</h2>
+    <h2 class="inline">本机日志</h2>
     <button id="export" class="secondary">导出日志</button>
   </div>
   <div id="items"></div>
